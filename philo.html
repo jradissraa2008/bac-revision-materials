@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Philosophie — Méthodologie & Axes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit',sans-serif; background:#f8f0fb; min-height:100vh; padding:28px 18px 60px; color:#1e0e2e; }
+  body::before { content:''; position:fixed; top:-60px; right:-60px; width:300px; height:300px; background:radial-gradient(circle,#e8b4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  body::after { content:''; position:fixed; bottom:-60px; left:-60px; width:260px; height:260px; background:radial-gradient(circle,#b4d4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  .wrapper { position:relative; z-index:1; max-width:980px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:28px; }
+  .header .pill { display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#8040a0; background:#f0d8ff; padding:4px 16px; border-radius:20px; margin-bottom:10px; }
+  .header h1 { font-family:'Cormorant Garamond',serif; font-size:2.3rem; }
+  .header h1 em { color:#9040c0; font-style:italic; }
+  a.back { display:inline-block; margin-bottom:18px; font-size:13px; color:#9040c0; text-decoration:none; }
+  .tabs { display:flex; gap:8px; margin-bottom:18px; justify-content:center; flex-wrap:wrap; }
+  .tab { padding:7px 14px; border-radius:20px; font-size:12px; font-weight:600; cursor:pointer; border:2px solid transparent; }
+  .tab.active { background:#9040c0; color:white; }
+  .tab:not(.active) { background:white; color:#9040c0; border-color:#d8b0f0; }
+  .section { display:none; } .section.active { display:block; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:white; border-radius:16px; padding:18px 20px; border:1.5px solid #e8d0f8; box-shadow:0 3px 16px rgba(140,60,200,0.06); }
+  .card.wide { grid-column:span 2; }
+  .card.purple { border-color:#d0b0f8; background:linear-gradient(135deg,#f8f0ff,#fff); }
+  .card.blue { border-color:#b0c8f8; background:linear-gradient(135deg,#f0f4ff,#fff); }
+  .card.green { border-color:#a8d8b8; background:linear-gradient(135deg,#f0faf4,#fff); }
+  .card.pink { border-color:#f0b8d0; background:linear-gradient(135deg,#fff0f6,#fff); }
+  .card-title { font-family:'Cormorant Garamond',serif; font-size:1.05rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; } .dp{background:#9040c0;} .db{background:#4060d0;} .dg{background:#30a060;} .dr{background:#c04070;}
+  .math { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.7; background:#fdf6ff; border:1px solid #e8d0f8; border-radius:8px; padding:10px 12px; margin-bottom:8px; white-space:pre-wrap; }
+  .math.blue { background:#f4f6ff; border-color:#c0d0f8; }
+  .math.green { background:#f2faf6; border-color:#a0d0b0; }
+  .hl { color:#9040c0; font-weight:600; }
+  .cm { color:#9090b0; font-style:italic; }
+  table { width:100%; border-collapse:collapse; font-size:11.5px; }
+  th { background:#f0e0ff; color:#9040c0; font-weight:600; font-size:10px; letter-spacing:0.8px; text-transform:uppercase; padding:6px 10px; text-align:left; }
+  td { padding:6px 10px; border-bottom:1px solid #f0e8f8; vertical-align:top; }
+  tr:nth-child(even) td { background:#fdf8ff; }
+  .footer { text-align:center; margin-top:28px; font-size:11px; color:#a090c0; }
+  .footer span { color:#c060e0; }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } .card.wide { grid-column:span 1; } }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <a class="back" href="index.html">← Accueil</a>
+  <div class="header">
+    <div class="pill">✦ Philosophie · Axes 1 & 2 ✦</div>
+    <h1>Méthodologie & <em>Axes</em></h1>
+    <p>Questions · Texte · Paragraphe · Anité/Altérité · Particularité/Universalité</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show('questions',this)">Types de questions</div>
+    <div class="tab" onclick="show('axes',this)">Axes & Philosophes</div>
+    <div class="tab" onclick="show('conseils',this)">Conseils</div>
+  </div>
+
+  <div class="section active" id="questions">
+    <div class="grid">
+      <div class="card purple wide">
+        <div class="card-title"><span class="dot dp"></span>Cahier des charges des questions</div>
+        <table>
+          <thead><tr><th>Formulation</th><th>Ce qu’il faut faire</th><th>Gabarit de réponse</th></tr></thead>
+          <tbody>
+            <tr><td>Déterminer les présupposés / implicites</td><td>Révéler ce qui n’est pas dit mais sur quoi repose le discours</td><td>« Ce propos admet implicitement que… et suppose que… »</td></tr>
+            <tr><td>Quelle est la signification / le concept de…</td><td>Définir par opposition à son contraire</td><td>« Le concept de X ne se comprend qu’en le confrontant à Y… »</td></tr>
+            <tr><td>Quels sont les enjeux / risques / dangers</td><td>Montrer ce qui est menaçant pour l’humain</td><td>« Lorsque… l’homme devient…, perdant sa souveraineté… »</td></tr>
+            <tr><td>Quels sont les enjeux / buts</td><td>Enjeu théorique (compréhension) + enjeu pratique (comportement)</td><td>« Ce propos mise théoriquement sur… et vise pratiquement à… »</td></tr>
+            <tr><td>Quelle est la pertinence / actualité aujourd’hui</td><td>Examiner si l’idée est encore valide dans notre époque</td><td>« Considérer… apparaît comme… Cependant le présent montre que… »</td></tr>
+            <tr><td>Quelle est la fonction / la mission</td><td>Énumérer ce que l’institution ou la position apporte</td><td>« Les fonctions de… sont : assurer… + garantir… + protéger… »</td></tr>
+            <tr><td>Quelle est la légitimité / la validité</td><td>Oui… mais… (intérêts + limites)</td><td>« Il tire sa légitimité de… mais… constitue une diminution de la valeur de l’homme… »</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card blue">
+        <div class="card-title"><span class="dot db"></span>Règle d’or</div>
+        <div class="math blue">Ne réponds jamais à une question avec le gabarit d’une autre.
+Lis d’abord le verbe d’action (Déterminer, Quelle est…, Dans quelle mesure…).
+Chaque réponse = idée + explication + exemple / citation.</div>
+      </div>
+      <div class="card green">
+        <div class="card-title"><span class="dot dg"></span>Après chaque philosophe</div>
+        <div class="math green">Demande-toi :
+• Qu’a-t-il dit ?
+• Quels sont les acquis ?
+• Quelles sont les limites ?
+Apprends au moins une citation par philosophe.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="axes">
+    <div class="grid">
+      <div class="card purple">
+        <div class="card-title"><span class="dot dp"></span>Axe 1 — Anité & Altérité</div>
+        <div class="math">Philosophes principaux :
+Platon · Descartes · Schopenhauer
+Merleau-Ponty · Hegel · Sartre
+Freud · Spinoza
+
+Questions centrales :
+Qu’est-ce que le moi ?
+Comment le moi se constitue-t-il face à l’autre ?
+Le corps, la conscience, le désir, le regard d’autrui…</div>
+      </div>
+      <div class="card blue">
+        <div class="card-title"><span class="dot db"></span>Axe 2 — Particularité & Universalité</div>
+        <div class="math blue">Philosophes principaux :
+Taylor · Lévi-Strauss
+Kant · Baudrillard
+Edgar Morin
+
+Questions centrales :
+Culture particulière vs valeurs universelles
+Identité, multiculturalisme, mondialisation
+Relativisme vs universalisme éthique</div>
+      </div>
+      <div class="card green wide">
+        <div class="card-title"><span class="dot dg"></span>Structure type d’un paragraphe</div>
+        <div class="math green">1. Présentation de la thèse du philosophe
+2. Explication / développement (2-3 arguments)
+3. Citation ou exemple illustratif
+4. Limites / critique éventuelle
+5. Transition vers le philosophe suivant ou conclusion</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="conseils">
+    <div class="grid">
+      <div class="card pink wide">
+        <div class="card-title"><span class="dot dr"></span>Conseils de révision</div>
+        <div class="math">• Lis la méthodologie deux fois.
+• Après chaque philosophe, résume mentalement : thèse, acquis, limites.
+• Apprends une citation (ou au moins une idée forte) par penseur.
+• Dans le texte : repère la thèse, les arguments, les exemples, les articulations logiques.
+• Pour la rédaction : introduction (problématique) → développement (2 ou 3 parties) → conclusion (bilan + ouverture).
+• Utilise les connecteurs logiques : or, donc, cependant, en effet, par conséquent, certes… mais…</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">made with <span>♥</span> for Isra · méthodologie d’abord 🌷</div>
+</div>
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

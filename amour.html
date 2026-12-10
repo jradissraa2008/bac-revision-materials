@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Amour — Fiche de révision</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit',sans-serif; background:#f8f0fb; min-height:100vh; padding:28px 18px 60px; color:#1e0e2e; }
+  body::before { content:''; position:fixed; top:-60px; right:-60px; width:300px; height:300px; background:radial-gradient(circle,#e8b4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  body::after { content:''; position:fixed; bottom:-60px; left:-60px; width:260px; height:260px; background:radial-gradient(circle,#f0b8d0 0%,transparent 65%); pointer-events:none; z-index:0; }
+  .wrapper { position:relative; z-index:1; max-width:980px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:28px; }
+  .header .pill { display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#c04070; background:#ffe0ea; padding:4px 16px; border-radius:20px; margin-bottom:10px; }
+  .header h1 { font-family:'Cormorant Garamond',serif; font-size:2.4rem; }
+  .header h1 em { color:#c04070; font-style:italic; }
+  .header p { margin-top:7px; font-size:12.5px; color:#70508a; }
+  a.back { display:inline-block; margin-bottom:18px; font-size:13px; color:#9040c0; text-decoration:none; }
+  .tabs { display:flex; gap:8px; margin-bottom:18px; justify-content:center; flex-wrap:wrap; }
+  .tab { padding:7px 14px; border-radius:20px; font-size:12px; font-weight:600; cursor:pointer; border:2px solid transparent; }
+  .tab.active { background:#c04070; color:white; border-color:#c04070; }
+  .tab:not(.active) { background:white; color:#c04070; border-color:#f0b8d0; }
+  .section { display:none; } .section.active { display:block; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:white; border-radius:16px; padding:18px 20px; border:1.5px solid #f0b8d0; box-shadow:0 3px 16px rgba(192,64,112,0.06); }
+  .card.wide { grid-column:span 2; }
+  .card.pink { border-color:#f0b8d0; background:linear-gradient(135deg,#fff0f6,#fff); }
+  .card.purple { border-color:#d0b0f8; background:linear-gradient(135deg,#f8f0ff,#fff); }
+  .card.blue { border-color:#b0c8f8; background:linear-gradient(135deg,#f0f4ff,#fff); }
+  .card.green { border-color:#a8d8b8; background:linear-gradient(135deg,#f0faf4,#fff); }
+  .card-title { font-family:'Cormorant Garamond',serif; font-size:1.05rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; } .dr{background:#c04070;} .dp{background:#9040c0;} .db{background:#4060d0;} .dg{background:#30a060;}
+  .math { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.7; background:#fff0f5; border:1px solid #f0b8d0; border-radius:8px; padding:10px 12px; margin-bottom:8px; white-space:pre-wrap; }
+  .math.purple { background:#fdf6ff; border-color:#e8d0f8; }
+  .math.blue { background:#f4f6ff; border-color:#c0d0f8; }
+  .math.green { background:#f2faf6; border-color:#a0d0b0; }
+  .hl { color:#c04070; font-weight:600; }
+  .cm { color:#9090b0; font-style:italic; }
+  table { width:100%; border-collapse:collapse; font-size:11.5px; }
+  th { background:#ffe0ea; color:#c04070; font-weight:600; font-size:10px; letter-spacing:0.8px; text-transform:uppercase; padding:6px 10px; text-align:left; }
+  td { padding:5px 10px; border-bottom:1px solid #f8e8ee; }
+  tr:nth-child(even) td { background:#fff8fa; }
+  .footer { text-align:center; margin-top:28px; font-size:11px; color:#a090c0; }
+  .footer span { color:#c060e0; }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } .card.wide { grid-column:span 1; } }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <a class="back" href="index.html">← Accueil</a>
+  <div class="header">
+    <div class="pill">✦ Thème du bac ✦</div>
+    <h1>L’<em>Amour</em></h1>
+    <p>Vocabulaire · arguments · exemples · citations · production écrite</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show('def',this)">Définition</div>
+    <div class="tab" onclick="show('types',this)">Types</div>
+    <div class="tab" onclick="show('debat',this)">Débat</div>
+    <div class="tab" onclick="show('exemples',this)">Exemples & Citations</div>
+    <div class="tab" onclick="show('prod',this)">Production écrite</div>
+  </div>
+
+  <div class="section active" id="def">
+    <div class="grid">
+      <div class="card pink wide">
+        <div class="card-title"><span class="dot dr"></span>Définition et nuances</div>
+        <div class="math">L’amour est un sentiment intense d’affection, d’attachement ou de passion qui relie deux êtres. Il permet souvent de rompre la solitude.
+
+<span class="hl">Le coup de foudre</span> : naissance fulgurante (subite) du sentiment amoureux.
+<span class="hl">L’idylle</span> : amour tendre, calme et heureux.
+<span class="hl">La passion</span> : sentiment dévorant, exclusif, souvent tragique (passion = souffrir).
+<span class="hl">L’amour platonique</span> : amour idéal et spirituel, sans contact physique.</div>
+      </div>
+      <div class="card purple">
+        <div class="card-title"><span class="dot dp"></span>Verbes et expressions</div>
+        <div class="math purple">aimer → adorer → aduler → idolâtrer
+s’éprendre de, avoir le coup de foudre
+être épris de = être passionné de
+séduire, charmer, subjuguer
+éprouver / ressentir un amour</div>
+      </div>
+      <div class="card blue">
+        <div class="card-title"><span class="dot db"></span>Champ lexical</div>
+        <div class="math blue">passion · attachement · fidélité · partage · sacrifice
+respect · responsabilité · mariage / union · rêve
+ardeur · cœur brûlant · obsession
+douleur · trahison · haine · rupture</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="types">
+    <div class="grid">
+      <div class="card pink wide">
+        <div class="card-title"><span class="dot dr"></span>Différents types d’amour</div>
+        <table>
+          <thead><tr><th>Type</th><th>Définition</th></tr></thead>
+          <tbody>
+            <tr><td>fusionnel</td><td>partagé, réciproque, très proche</td></tr>
+            <tr><td>platonique</td><td>sans contact physique, vécu de loin</td></tr>
+            <tr><td>inconditionnel</td><td>à sens unique : on donne sans recevoir</td></tr>
+            <tr><td>courtois</td><td>galanterie, fidélité, raffinement</td></tr>
+            <tr><td>contrarié</td><td>empêché par la famille ou la société</td></tr>
+            <tr><td>adultère</td><td>relation en dehors du mariage</td></tr>
+            <tr><td>éphémère</td><td>passager (≠ éternel)</td></tr>
+            <tr><td>pragmatique</td><td>mariage de raison / d’intérêt</td></tr>
+            <tr><td>fidèle</td><td>constant, durable (Ulysse et Pénélope)</td></tr>
+          </tbody>
+        </table>
+        <div class="math" style="margin-top:10px;">Pour une relation durable, c’est la <span class="hl">beauté morale</span> qui compte : la beauté physique s’efface avec le temps.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="debat">
+    <div class="grid">
+      <div class="card green">
+        <div class="card-title"><span class="dot dg"></span>Source de bonheur</div>
+        <div class="math green">Équilibre et plénitude
+Optimisme (« voir la vie en rose »)
+Dépassement de soi
+Inspiration artistique (muse)
+École de valeurs : respect, altruisme, sacrifice
+Continuité de la vie (l’enfant)</div>
+      </div>
+      <div class="card pink">
+        <div class="card-title"><span class="dot dr"></span>Source de malheur</div>
+        <div class="math">Amour non partagé → souffrance
+Amour narcissique / possessif → privation de liberté
+Obstacles matériels et sociaux
+Peines amoureuses : rupture, trahison, mort
+Routine, mauvaise communication → divorce
+Désillusion (« châteaux en Espagne »)</div>
+      </div>
+      <div class="card purple wide">
+        <div class="card-title"><span class="dot dp"></span>Bases d’une relation saine</div>
+        <div class="math purple">Acceptation · Communication · Respect et confiance
+Projet commun (regarder dans la même direction)
+Partage et renouvellement (lutter contre la routine)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="exemples">
+    <div class="grid">
+      <div class="card pink wide">
+        <div class="card-title"><span class="dot dr"></span>Exemples littéraires</div>
+        <table>
+          <thead><tr><th>Couple / œuvre</th><th>Ce qu’il illustre</th></tr></thead>
+          <tbody>
+            <tr><td>Roméo et Juliette (Shakespeare)</td><td>amour impossible, contrarié, tragique</td></tr>
+            <tr><td>Ulysse et Pénélope</td><td>amour fidèle et constant</td></tr>
+            <tr><td>Aragon et Elsa</td><td>amour salvateur, muse</td></tr>
+            <tr><td>Emma Bovary et Rodolphe (Flaubert)</td><td>amour adultère, rêve puis désillusion</td></tr>
+            <tr><td>Julie et Saint-Preux (Rousseau)</td><td>amour contrarié par le fossé social</td></tr>
+            <tr><td>Annie Ernaux (Nobel 2022)</td><td>« Mon histoire c’est l’histoire d’un amour »</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card purple wide">
+        <div class="card-title"><span class="dot dp"></span>Citations à retenir</div>
+        <div class="math purple">« J’aime et je veux chanter la joie. » — Musset
+« La vie est un sommeil, l’amour en est le rêve… » — Musset
+« Aimer, ce n’est pas se regarder l’un l’autre, c’est regarder ensemble dans la même direction. » — Saint-Exupéry
+« Une vie sans amour, c’est une vie sans soleil. » — Hervé Bazin
+« Le cœur a ses raisons que la raison ne connaît point. » — Pascal
+« On n’est pas sérieux quand on a dix-sept ans. » — Rimbaud</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="prod">
+    <div class="grid">
+      <div class="card pink wide">
+        <div class="card-title"><span class="dot dr"></span>Schéma de production écrite</div>
+        <div class="math">Introduction
+• Amorce + citation + problématique
+
+Développement (prise de position nuancée)
+• Concession : Certes… Tout cela est à reconnaître, mais…
+• Argument 1 + exemple
+• Argument 2 + exemple
+
+Conclusion
+• Pour tout dire… Ouverture : Souhaitons que…
+
+Connecteurs : certes, il est vrai que, d’une part, d’autre part, d’ailleurs, en effet, de plus, enfin, pour tout dire
+
+Sujets à préparer :
+« Le souvenir des premières amours est-il vraiment inoubliable ? »
+« Pensez-vous que l’amour soit toujours synonyme de bonheur ? »</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">made with <span>♥</span> for Isra · bonne chance 🌷</div>
+</div>
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

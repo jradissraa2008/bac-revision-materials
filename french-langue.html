@@ -1,1 +1,191 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français — Cause · Conséquence · But</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit',sans-serif; background:#f8f0fb; min-height:100vh; padding:28px 18px 60px; color:#1e0e2e; }
+  body::before { content:''; position:fixed; top:-60px; right:-60px; width:300px; height:300px; background:radial-gradient(circle,#e8b4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  body::after { content:''; position:fixed; bottom:-60px; left:-60px; width:260px; height:260px; background:radial-gradient(circle,#b4d4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  .wrapper { position:relative; z-index:1; max-width:980px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:28px; }
+  .header .pill { display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#8040a0; background:#f0d8ff; padding:4px 16px; border-radius:20px; margin-bottom:10px; }
+  .header h1 { font-family:'Cormorant Garamond',serif; font-size:2.3rem; color:#1e0e2e; }
+  .header h1 em { color:#9040c0; font-style:italic; }
+  .header p { margin-top:7px; font-size:12.5px; color:#70508a; }
+  a.back { display:inline-block; margin-bottom:18px; font-size:13px; color:#9040c0; text-decoration:none; }
+  .tabs { display:flex; gap:8px; margin-bottom:18px; justify-content:center; flex-wrap:wrap; }
+  .tab { padding:7px 16px; border-radius:20px; font-size:12px; font-weight:600; cursor:pointer; border:2px solid transparent; }
+  .tab.active { background:#9040c0; color:white; border-color:#9040c0; }
+  .tab:not(.active) { background:white; color:#9040c0; border-color:#d8b0f0; }
+  .section { display:none; } .section.active { display:block; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:white; border-radius:16px; padding:18px 20px; border:1.5px solid #e8d0f8; box-shadow:0 3px 16px rgba(140,60,200,0.06); }
+  .card.wide { grid-column:span 2; }
+  .card.purple { border-color:#d0b0f8; background:linear-gradient(135deg,#f8f0ff,#fff); }
+  .card.blue { border-color:#b0c8f8; background:linear-gradient(135deg,#f0f4ff,#fff); }
+  .card.green { border-color:#a8d8b8; background:linear-gradient(135deg,#f0faf4,#fff); }
+  .card.pink { border-color:#f0b8d0; background:linear-gradient(135deg,#fff0f6,#fff); }
+  .card-title { font-family:'Cormorant Garamond',serif; font-size:1.05rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; } .dp{background:#9040c0;} .db{background:#4060d0;} .dg{background:#30a060;} .dr{background:#c04070;}
+  .lbl { font-size:9.5px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:#9040c0; margin-bottom:4px; }
+  .math { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.7; background:#fdf6ff; border:1px solid #e8d0f8; border-radius:8px; padding:10px 12px; margin-bottom:8px; white-space:pre-wrap; }
+  .math.blue { background:#f4f6ff; border-color:#c0d0f8; }
+  .math.green { background:#f2faf6; border-color:#a0d0b0; }
+  .math.pink { background:#fff0f5; border-color:#f0b8d0; }
+  .hl { color:#9040c0; font-weight:600; }
+  .cm { color:#9090b0; font-style:italic; }
+  table { width:100%; border-collapse:collapse; font-size:11.5px; }
+  th { background:#f0e0ff; color:#9040c0; font-weight:600; font-size:10px; letter-spacing:0.8px; text-transform:uppercase; padding:6px 10px; text-align:left; }
+  td { padding:6px 10px; border-bottom:1px solid #f0e8f8; }
+  tr:nth-child(even) td { background:#fdf8ff; }
+  .footer { text-align:center; margin-top:28px; font-size:11px; color:#a090c0; }
+  .footer span { color:#c060e0; }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } .card.wide { grid-column:span 1; } }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <a class="back" href="index.html">← Accueil</a>
+  <div class="header">
+    <div class="pill">✦ Leçons de langue ✦</div>
+    <h1>Cause · <em>Conséquence</em> · But</h1>
+    <p>Tous les moyens à connaître pour l’examen</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show('cause',this)">Cause</div>
+    <div class="tab" onclick="show('consequence',this)">Conséquence</div>
+    <div class="tab" onclick="show('but',this)">But</div>
+    <div class="tab" onclick="show('mode',this)">Indicatif / Subjonctif</div>
+    <div class="tab" onclick="show('exos',this)">Exemples</div>
+  </div>
+
+  <div class="section active" id="cause">
+    <div class="grid">
+      <div class="card purple wide">
+        <div class="card-title"><span class="dot dp"></span>Exprimer la cause (Pourquoi ?)</div>
+        <table>
+          <thead><tr><th>Moyen</th><th>Outils</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>Subordonnée + indicatif</td><td>parce que, puisque, comme (en tête), vu que, étant donné que</td><td>Comme elle ne faisait pas attention, elle est tombée.</td></tr>
+            <tr><td>Subordonnée + subjonctif</td><td>non que, non pas que (cause rejetée)</td><td>Elle est tombée, non qu’elle soit maladroite, mais elle rêvait.</td></tr>
+            <tr><td>Préposition + nom</td><td>à cause de (négatif), grâce à (positif), en raison de, faute de, vu, pour</td><td>Elle est tombée à cause de son inattention.</td></tr>
+            <tr><td>Préposition + infinitif</td><td>à force de, faute de, pour + inf. passé</td><td>Il a été puni pour avoir menti.</td></tr>
+            <tr><td>Coordination</td><td>car, en effet</td><td>Elle est tombée, car elle ne faisait pas attention.</td></tr>
+            <tr><td>Participe</td><td>sans mot de liaison</td><td>Ne faisant pas attention, elle est tombée.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="consequence">
+    <div class="grid">
+      <div class="card blue wide">
+        <div class="card-title"><span class="dot db"></span>Exprimer la conséquence (Quel résultat ?)</div>
+        <table>
+          <thead><tr><th>Moyen</th><th>Outils</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>Subordonnée + indicatif</td><td>si bien que, de sorte que, de façon que, au point que, si/tellement… que, tant de… que</td><td>Il avait tellement mangé qu’il a eu mal à l’estomac.</td></tr>
+            <tr><td>Subordonnée + subjonctif</td><td>trop / assez + adj. + pour que</td><td>Il est trop tard pour que nous partions.</td></tr>
+            <tr><td>Préposition + infinitif</td><td>au point de, de façon à, trop/assez… pour</td><td>Il a eu la grippe au point de ne pas pouvoir sortir.</td></tr>
+            <tr><td>Coordination</td><td>donc, alors, ainsi, c’est pourquoi, par conséquent, d’où</td><td>Elle ne faisait pas attention, alors elle est tombée.</td></tr>
+          </tbody>
+        </table>
+        <div class="math blue" style="margin-top:12px;"><span class="cm">Astuce</span> : la cause vient toujours avant la conséquence dans le temps. Pour transformer cause → conséquence, on inverse les deux propositions.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="but">
+    <div class="grid">
+      <div class="card green wide">
+        <div class="card-title"><span class="dot dg"></span>Exprimer le but (Dans quel but ?)</div>
+        <table>
+          <thead><tr><th>Moyen</th><th>Outils</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>Subordonnée + subjonctif (toujours)</td><td>pour que, afin que, de sorte que, de façon que, de peur que (ne), de crainte que (ne)</td><td>Il écrit une lettre afin qu’elle connaisse ses sentiments.</td></tr>
+            <tr><td>Préposition + infinitif (même sujet)</td><td>pour, afin de, de peur de, de crainte de, en vue de, dans le but de</td><td>Il écrit une lettre pour exprimer ses sentiments.</td></tr>
+            <tr><td>Préposition + nom</td><td>pour, en vue de, dans le but de</td><td>Il travaille en vue de la réussite.</td></tr>
+          </tbody>
+        </table>
+        <div class="math green" style="margin-top:12px;"><span class="hl">Attention</span> : de sorte que / de façon que
++ indicatif = conséquence (résultat réel)
++ subjonctif = but (résultat voulu)
+Il parle fort de sorte qu’on l’entend (conséquence)
+Il parle fort de sorte qu’on l’entende (but)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="mode">
+    <div class="grid">
+      <div class="card purple">
+        <div class="card-title"><span class="dot dp"></span>+ Indicatif</div>
+        <div class="math">parce que, puisque, comme, vu que, étant donné que
+si bien que, au point que, si… que, tellement… que
+de sorte que (conséquence)</div>
+      </div>
+      <div class="card pink">
+        <div class="card-title"><span class="dot dr"></span>+ Subjonctif</div>
+        <div class="math pink">non que, non pas que
+trop / assez … pour que
+pour que, afin que, de peur que
+de sorte que (but)</div>
+      </div>
+      <div class="card blue wide">
+        <div class="card-title"><span class="dot db"></span>Règle d’or</div>
+        <div class="math blue">Cause niée + subjonctif · Cause réelle + indicatif.
+Toujours vérifier le mode du verbe après avoir choisi l’outil.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="exos">
+    <div class="grid">
+      <div class="card purple wide">
+        <div class="card-title"><span class="dot dp"></span>Transformations type examen</div>
+        <div class="math">Phrase de départ : Le jeune garçon est très romantique : il invite Lucille à un rendez-vous galant.
+
+<span class="hl">Cause</span>
+Le jeune garçon invite Lucille… parce qu’il est très romantique.
+Comme il est très romantique, il invite Lucille…
+
+<span class="hl">Conséquence</span>
+Le jeune garçon est si romantique qu’il invite Lucille…
+Il est très romantique, si bien qu’il invite Lucille…
+
+Phrase de départ : Le jeune garçon écrit une lettre d’amour : il veut exprimer ses sentiments.
+
+<span class="hl">But</span>
+… pour que Lucille connaisse ses sentiments.
+… afin que Lucille sache combien il l’aime.</div>
+      </div>
+      <div class="card green">
+        <div class="card-title"><span class="dot dg"></span>Méthode</div>
+        <div class="math green">1. Repérer le rapport logique (cause ? conséquence ? but ?)
+2. Choisir le bon outil demandé
+3. Vérifier le mode du verbe
+4. Garder le sens de la phrase d’origine
+5. Accorder le verbe + ponctuation
+6. « que » + voyelle → « qu’ »</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">made with <span>♥</span> for Isra · bonne révision 🌷</div>
+</div>
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

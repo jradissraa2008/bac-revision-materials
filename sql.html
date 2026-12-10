@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL — Cheatsheet Bac</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit',sans-serif; background:#f8f0fb; min-height:100vh; padding:28px 18px 60px; color:#1e0e2e; }
+  body::before { content:''; position:fixed; top:-60px; right:-60px; width:300px; height:300px; background:radial-gradient(circle,#e8b4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  body::after { content:''; position:fixed; bottom:-60px; left:-60px; width:260px; height:260px; background:radial-gradient(circle,#b4d4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  .wrapper { position:relative; z-index:1; max-width:980px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:28px; }
+  .header .pill { display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#8040a0; background:#f0d8ff; padding:4px 16px; border-radius:20px; margin-bottom:10px; }
+  .header h1 { font-family:'Cormorant Garamond',serif; font-size:2.4rem; }
+  .header h1 em { color:#9040c0; font-style:italic; }
+  a.back { display:inline-block; margin-bottom:18px; font-size:13px; color:#9040c0; text-decoration:none; }
+  .tabs { display:flex; gap:8px; margin-bottom:18px; justify-content:center; flex-wrap:wrap; }
+  .tab { padding:7px 14px; border-radius:20px; font-size:12px; font-weight:600; cursor:pointer; border:2px solid transparent; }
+  .tab.active { background:#9040c0; color:white; }
+  .tab:not(.active) { background:white; color:#9040c0; border-color:#d8b0f0; }
+  .section { display:none; } .section.active { display:block; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:white; border-radius:16px; padding:18px 20px; border:1.5px solid #e8d0f8; box-shadow:0 3px 16px rgba(140,60,200,0.06); }
+  .card.wide { grid-column:span 2; }
+  .card.purple { border-color:#d0b0f8; background:linear-gradient(135deg,#f8f0ff,#fff); }
+  .card.blue { border-color:#b0c8f8; background:linear-gradient(135deg,#f0f4ff,#fff); }
+  .card.green { border-color:#a8d8b8; background:linear-gradient(135deg,#f0faf4,#fff); }
+  .card.pink { border-color:#f0b8d0; background:linear-gradient(135deg,#fff0f6,#fff); }
+  .card-title { font-family:'Cormorant Garamond',serif; font-size:1.05rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; } .dp{background:#9040c0;} .db{background:#4060d0;} .dg{background:#30a060;} .dr{background:#c04070;}
+  .math { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.7; background:#fdf6ff; border:1px solid #e8d0f8; border-radius:8px; padding:10px 12px; margin-bottom:8px; white-space:pre-wrap; }
+  .math.blue { background:#f4f6ff; border-color:#c0d0f8; }
+  .math.green { background:#f2faf6; border-color:#a0d0b0; }
+  .hl { color:#9040c0; font-weight:600; }
+  .kw { color:#9040c0; font-weight:600; }
+  .cm { color:#9090b0; font-style:italic; }
+  .footer { text-align:center; margin-top:28px; font-size:11px; color:#a090c0; }
+  .footer span { color:#c060e0; }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } .card.wide { grid-column:span 1; } }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <a class="back" href="index.html">← Accueil</a>
+  <div class="header">
+    <div class="pill">✦ 4ème SI · SQL ✦</div>
+    <h1>SQL <em>Cheatsheet</em></h1>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="show('types',this)">Types & Contraintes</div>
+    <div class="tab" onclick="show('ldd',this)">LDD</div>
+    <div class="tab" onclick="show('lmd',this)">LMD / SELECT</div>
+    <div class="tab" onclick="show('dates',this)">Dates & Agrégats</div>
+    <div class="tab" onclick="show('join',this)">Jointures & Sous-req</div>
+  </div>
+
+  <div class="section active" id="types">
+    <div class="grid">
+      <div class="card purple">
+        <div class="card-title"><span class="dot dp"></span>Types de données</div>
+        <div class="math">INT — entier
+DECIMAL(p,s) — réel  (DECIMAL(4,2))
+CHAR(n) — longueur fixe
+VARCHAR(n) — variable, max n
+TEXT — chaîne longue
+DATE — '2008-05-15'
+TIME — '08:30:00'
+DATETIME — '2026-12-01 09:00:00'
+
+<span class="cm">Texte et dates entre quotes simples · nombres sans quotes.</span></div>
+      </div>
+      <div class="card blue">
+        <div class="card-title"><span class="dot db"></span>Contraintes</div>
+        <div class="math blue">NOT NULL · DEFAULT · CHECK
+PRIMARY KEY · UNIQUE
+FOREIGN KEY … REFERENCES …
+ON UPDATE CASCADE
+ON DELETE CASCADE
+
+note DECIMAL(4,2) CHECK (note>=0 AND note<=20)
+FOREIGN KEY (id_classe) REFERENCES Classe(id_classe)
+  ON DELETE CASCADE</div>
+      </div>
+      <div class="card green wide">
+        <div class="card-title"><span class="dot dg"></span>Opérateurs</div>
+        <div class="math green">=  <>  >  <  >=  <=
+IN ('3ème','4ème')
+BETWEEN 12 AND 16   <span class="cm">(bornes incluses)</span>
+LIKE 'A%'  ·  '%SQL%'
+IS NULL  ·  IS NOT NULL
+AND · OR · NOT
+
+<span class="hl">Piège</span> : jamais = NULL → écrire IS NULL</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="ldd">
+    <div class="grid">
+      <div class="card purple wide">
+        <div class="card-title"><span class="dot dp"></span>LDD — Définition</div>
+        <div class="math">CREATE DATABASE lycee_sti;
+DROP DATABASE lycee_sti;
+
+CREATE TABLE Eleve (
+  id_el INT PRIMARY KEY,
+  nom VARCHAR(30) NOT NULL
+);
+
+ALTER TABLE Eleve ADD age INT;
+ALTER TABLE Eleve DROP age;
+ALTER TABLE Eleve MODIFY nom VARCHAR(60);
+ALTER TABLE Eleve CHANGE nom nom_eleve VARCHAR(60);
+ALTER TABLE Eleve ADD CONSTRAINT ck_age CHECK (age>=14);
+ALTER TABLE Eleve DROP CONSTRAINT ck_age;
+DROP TABLE Eleve;
+
+<span class="cm">MODIFY = changer le type · CHANGE = changer le nom</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="lmd">
+    <div class="grid">
+      <div class="card blue">
+        <div class="card-title"><span class="dot db"></span>INSERT / UPDATE / DELETE</div>
+        <div class="math blue">INSERT INTO Eleve (id_el, nom)
+VALUES (1, 'Amine');
+
+UPDATE Eleve SET moyenne = 14.5
+WHERE id_el = 1;
+
+DELETE FROM Eleve
+WHERE id_el = 1;
+
+<span class="hl">Attention</span> : sans WHERE, UPDATE et DELETE touchent toutes les lignes.</div>
+      </div>
+      <div class="card purple">
+        <div class="card-title"><span class="dot dp"></span>SELECT complet</div>
+        <div class="math">SELECT [DISTINCT] col AS alias
+FROM table [, table2]
+WHERE condition
+GROUP BY colonne
+HAVING condition
+ORDER BY colonne ASC | DESC;
+
+<span class="cm">Ordre fixe :
+SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="dates">
+    <div class="grid">
+      <div class="card green">
+        <div class="card-title"><span class="dot dg"></span>Fonctions DATE</div>
+        <div class="math green">DATE(ch) · DAY(d) · MONTH(d) · YEAR(d)
+NOW()
+ADDDATE('2026-12-01', 7)
+ADDDATE(d, INTERVAL 2 MONTH)
+ADDDATE(d, INTERVAL -1 YEAR)
+DATEDIFF('2026-12-10','2026-12-01') → 9</div>
+      </div>
+      <div class="card pink">
+        <div class="card-title"><span class="dot dr"></span>Agrégats & GROUP BY</div>
+        <div class="math">AVG() · COUNT() · MAX() · MIN() · SUM()
+
+SELECT classe, COUNT(*) AS nb
+FROM Eleve
+GROUP BY classe
+HAVING COUNT(*) >= 10
+ORDER BY nb DESC;
+
+WHERE filtre les lignes avant le groupe
+HAVING filtre les groupes (agrégat)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="join">
+    <div class="grid">
+      <div class="card purple">
+        <div class="card-title"><span class="dot dp"></span>Jointure</div>
+        <div class="math">SELECT nom_complet,
+  DATEDIFF(NOW(), date_emprunt)
+FROM EMPRUNT E, ADHERENT A
+WHERE E.cin_adh = A.cin_adh;
+
+<span class="cm">2 tables dans FROM + condition de jointure dans WHERE.
+Utilise alias.colonne si le nom existe dans les deux tables.</span></div>
+      </div>
+      <div class="card blue">
+        <div class="card-title"><span class="dot db"></span>Sous-requêtes</div>
+        <div class="math blue">WHERE prix = (SELECT MAX(prix) FROM T)
+WHERE prix > (SELECT AVG(prix) FROM T)
+WHERE cin IN (SELECT cin FROM EMPRUNT)
+WHERE code NOT IN (SELECT code FROM EMPRUNT)
+
+= ou >  → une seule valeur
+IN / NOT IN → une liste
+« Jamais emprunté » ⇒ NOT IN</div>
+      </div>
+      <div class="card green wide">
+        <div class="card-title"><span class="dot dg"></span>Astuces</div>
+        <div class="math green">✔ Le ; vient à la fin de la requête seulement
+✔ Pas de virgule juste avant FROM
+✔ Quotes simples droites : 'Tunis'
+✔ Pas d’agrégat dans WHERE → utilise HAVING
+✔ Colonne du GROUP BY = colonne du SELECT
+✔ Toujours écrire la condition de jointure</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">made with <span>♥</span> for Isra · tout devient facile 🌷</div>
+</div>
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
