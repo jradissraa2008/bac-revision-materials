@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algo — Chaînes de caractères</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Outfit',sans-serif; background:#f8f0fb; min-height:100vh; padding:28px 18px 60px; color:#1e0e2e; }
+  body::before { content:''; position:fixed; top:-60px; right:-60px; width:300px; height:300px; background:radial-gradient(circle,#e8b4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  body::after { content:''; position:fixed; bottom:-60px; left:-60px; width:260px; height:260px; background:radial-gradient(circle,#b4d4f8 0%,transparent 65%); pointer-events:none; z-index:0; }
+  .wrapper { position:relative; z-index:1; max-width:980px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:28px; }
+  .header .pill { display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:#8040a0; background:#f0d8ff; padding:4px 16px; border-radius:20px; margin-bottom:10px; }
+  .header h1 { font-family:'Cormorant Garamond',serif; font-size:2.3rem; }
+  .header h1 em { color:#9040c0; font-style:italic; }
+  a.back { display:inline-block; margin-bottom:18px; font-size:13px; color:#9040c0; text-decoration:none; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .card { background:white; border-radius:16px; padding:18px 20px; border:1.5px solid #e8d0f8; box-shadow:0 3px 16px rgba(140,60,200,0.06); }
+  .card.wide { grid-column:span 2; }
+  .card.purple { border-color:#d0b0f8; background:linear-gradient(135deg,#f8f0ff,#fff); }
+  .card.blue { border-color:#b0c8f8; background:linear-gradient(135deg,#f0f4ff,#fff); }
+  .card.green { border-color:#a8d8b8; background:linear-gradient(135deg,#f0faf4,#fff); }
+  .card.pink { border-color:#f0b8d0; background:linear-gradient(135deg,#fff0f6,#fff); }
+  .card-title { font-family:'Cormorant Garamond',serif; font-size:1.05rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; } .dp{background:#9040c0;} .db{background:#4060d0;} .dg{background:#30a060;} .dr{background:#c04070;}
+  .math { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; line-height:1.65; background:#fdf6ff; border:1px solid #e8d0f8; border-radius:8px; padding:10px 12px; margin-bottom:8px; white-space:pre-wrap; }
+  .math.blue { background:#f4f6ff; border-color:#c0d0f8; }
+  .math.green { background:#f2faf6; border-color:#a0d0b0; }
+  .hl { color:#9040c0; font-weight:600; }
+  .cm { color:#9090b0; font-style:italic; }
+  .footer { text-align:center; margin-top:28px; font-size:11px; color:#a090c0; }
+  .footer span { color:#c060e0; }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } .card.wide { grid-column:span 1; } }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <a class="back" href="index.html">← Accueil</a>
+  <div class="header">
+    <div class="pill">✦ Algorithme · Chaînes ✦</div>
+    <h1>Les <em>chaînes</em> de caractères</h1>
+    <p>Fonctions prédéfinies + traitements classiques · Indice 0 → Long(ch)-1</p>
+  </div>
+
+  <div class="grid">
+    <div class="card purple wide">
+      <div class="card-title"><span class="dot dp"></span>Fonctions prédéfinies (Algo ↔ Python)</div>
+      <div class="math">Long(ch)          → len(ch)           nombre de caractères
+Pos(ch1, ch2)     → ch2.find(ch1)     1ère position (-1 si absent)
+Sous_chaine(ch,d,f) → ch[d:f]         de d à f-1 (f exclu)
+Effacer(ch,d,f)   → ch[:d]+ch[f:]     supprime de d à f-1
+Majus(ch)         → ch.upper()
+Convch(x)         → str(x)
+Valeur(ch)        → int(ch) / float(ch)
+Estnum(ch)        → ch.isdigit()
+Ord(c) / Chr(n)   → ord(c) / chr(n)
+
+<span class="cm">Piège : dans Sous_chaine et Effacer, la borne de fin est exclue.
+Le dernier caractère est ch[Long(ch)-1].</span></div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title"><span class="dot db"></span>Que des majuscules ?</div>
+      <div class="math blue">Fonction Alpha (ch : chaine) : Booléen
+Début
+  i ← 0 ; test ← Vrai
+  Tantque (i < Long(ch)) et test faire
+    test ← "A" ≤ ch[i] ≤ "Z"
+    i ← i+1
+  Fin tantque
+  Retourner test
+Fin
+
+<span class="cm">Astuce : pour « que des lettres », fais d’abord ch ← Majus(ch).</span></div>
+    </div>
+
+    <div class="card green">
+      <div class="card-title"><span class="dot dg"></span>Caractères distincts ?</div>
+      <div class="math green">Fonction distinct (ch : chaine) : Booléen
+Début
+  i ← 0 ; test ← Vrai
+  Tantque (i < Long(ch)) et test faire
+    test ← Pos(ch[i], ch) = i
+    i ← i+1
+  Fin tantque
+  Retourner test
+Fin
+
+<span class="cm">Ex : "algo" → Vrai ; "bac bac" → Faux.
+Un caractère est unique si sa 1ère apparition est à sa propre position.</span></div>
+    </div>
+
+    <div class="card pink">
+      <div class="card-title"><span class="dot dr"></span>Supprimer les espaces superflus</div>
+      <div class="math">Tantque Pos("  ", ch) ≠ -1 faire
+  p ← Pos("  ", ch)
+  ch ← Effacer(ch, p, p+1)
+Fin tantque
+Si ch[0] = " " alors ch ← Effacer(ch,0,1)
+Si ch[Long(ch)-1] = " " alors
+  ch ← Effacer(ch, Long(ch)-1, Long(ch))</div>
+    </div>
+
+    <div class="card purple">
+      <div class="card-title"><span class="dot dp"></span>Inverser chaque mot</div>
+      <div class="math">Fonction miroir(ch:chaine):chaine
+Début
+  res ← ""
+  Pour i de 0 à Long(ch)-1 faire
+    res ← ch[i] + res
+  Fin pour
+  Retourner res
+Fin
+
+<span class="cm">On ajoute un espace à la fin, on découpe avec Pos(" "),
+chaque mot passe dans miroir. "bon bac" → "nob cab "</span></div>
+    </div>
+  </div>
+
+  <div class="footer">made with <span>♥</span> for Isra · Pos = -1 → pas trouvé 🌷</div>
+</div>
+</body>
+</html>
