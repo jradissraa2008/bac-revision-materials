@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bac Revision Materials</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: #f8f0fb;
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    color: #1e0e2e;
+  }
+  body::before {
+    content:''; position:fixed; top:-80px; right:-80px;
+    width:320px; height:320px;
+    background: radial-gradient(circle, #e8b4f8 0%, transparent 65%);
+    pointer-events:none; z-index:0;
+  }
+  body::after {
+    content:''; position:fixed; bottom:-80px; left:-80px;
+    width:280px; height:280px;
+    background: radial-gradient(circle, #b4d4f8 0%, transparent 65%);
+    pointer-events:none; z-index:0;
+  }
+  .wrapper { position:relative; z-index:1; max-width:900px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:40px; }
+  .header .pill {
+    display:inline-block; font-size:11px; font-weight:600;
+    letter-spacing:2.5px; text-transform:uppercase;
+    color:#8040a0; background:#f0d8ff;
+    padding:5px 18px; border-radius:20px; margin-bottom:12px;
+  }
+  .header h1 {
+    font-family:'Cormorant Garamond', serif;
+    font-size:2.8rem; color:#1e0e2e; line-height:1.15;
+  }
+  .header h1 em { color:#9040c0; font-style:italic; }
+  .header p { margin-top:10px; font-size:14px; color:#70508a; font-weight:300; }
+  .grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap:18px;
+  }
+  .card {
+    background:white; border-radius:18px;
+    padding:24px 22px; border:1.5px solid #e8d0f8;
+    box-shadow:0 4px 18px rgba(140,60,200,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration:none; color:inherit;
+    display:block;
+  }
+  .card:hover {
+    transform:translateY(-3px);
+    box-shadow:0 10px 28px rgba(140,60,200,0.14);
+  }
+  .card .emoji { font-size:1.8rem; margin-bottom:10px; }
+  .card h2 {
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.25rem; color:#1e0e2e; margin-bottom:6px;
+  }
+  .card p { font-size:13px; color:#70508a; line-height:1.45; }
+  .tag {
+    display:inline-block; margin-top:12px;
+    font-size:10px; font-weight:600; letter-spacing:1px;
+    text-transform:uppercase; padding:3px 10px; border-radius:12px;
+  }
+  .tag.en { background:#e0f0ff; color:#3060a0; }
+  .tag.fr { background:#ffe8f0; color:#c04070; }
+  .tag.ph { background:#f0e0ff; color:#8040c0; }
+  .tag.ma { background:#e0f8f0; color:#208060; }
+  .tag.in { background:#fff0e0; color:#c06020; }
+  .footer {
+    text-align:center; margin-top:48px;
+    font-size:12px; color:#a090c0;
+  }
+  .footer span { color:#c060e0; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <div class="pill">✦ Bac Tunisien · Units 1 & 2 + Sciences ✦</div>
+    <h1>Bac <em>Revision</em> Materials</h1>
+    <p>Fiches de révision HTML — Anglais · Français · Philosophie · Maths · Algo · SQL</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="english-writing.html">
+      <div class="emoji">✍️</div>
+      <h2>English Writing</h2>
+      <p>Opinion posts, articles, letters, solutions, biography, chart report — model answers & connectors.</p>
+      <span class="tag en">English</span>
+    </a>
+
+    <a class="card" href="french-langue.html">
+      <div class="emoji">📝</div>
+      <h2>Français — Langue</h2>
+      <p>Exprimer la cause, la conséquence et le but. Subordonnées, prépositions, modes.</p>
+      <span class="tag fr">Français</span>
+    </a>
+
+    <a class="card" href="amour.html">
+      <div class="emoji">♡</div>
+      <h2>L'Amour</h2>
+      <p>Vocabulaire, types d'amour, arguments, citations, exemples littéraires, schéma de production écrite.</p>
+      <span class="tag fr">Français</span>
+    </a>
+
+    <a class="card" href="philo.html">
+      <div class="emoji">🧠</div>
+      <h2>Philosophie</h2>
+      <p>Méthodologie questions + texte, axis 1 (Anité / Altérité) & axis 2 (Particularité / Universalité).</p>
+      <span class="tag ph">Philo</span>
+    </a>
+
+    <a class="card" href="maths-complexes.html">
+      <div class="emoji">ℂ</div>
+      <h2>Nombres Complexes</h2>
+      <p>Bases, équations, géométrie, astuces bac Info-Maths.</p>
+      <span class="tag ma">Maths</span>
+    </a>
+
+    <a class="card" href="sql.html">
+      <div class="emoji">🗄️</div>
+      <h2>SQL</h2>
+      <p>Types, contraintes, LDD/LMD, jointures, agrégats, dates, sous-requêtes.</p>
+      <span class="tag in">Informatique</span>
+    </a>
+
+    <a class="card" href="algo-chaines.html">
+      <div class="emoji">🔤</div>
+      <h2>Algo — Chaînes</h2>
+      <p>Fonctions prédéfinies, majuscules, distincts, espaces, miroir de mots.</p>
+      <span class="tag in">Informatique</span>
+    </a>
+
+    <a class="card" href="algo-fichiers.html">
+      <div class="emoji">📄</div>
+      <h2>Algo — Fichiers texte</h2>
+      <p>Ouvrir / lire / écrire / copier / supprimer, modes w r a.</p>
+      <span class="tag in">Informatique</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    made with <span>♥</span> for Isra · bonne chance pour le bac 🌷
+  </div>
+</div>
+</body>
+</html>
